@@ -1,8 +1,13 @@
 
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
 :root {
     font-family: "DM Sans", sans-serif;
     color: #20251f;
     background: #f5f6f0;
+
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -29,7 +34,9 @@ body {
     background: var(--paper);
 }
 
-button, input, select {
+button,
+input,
+select {
     font: inherit;
 }
 
@@ -41,16 +48,21 @@ button {
     display: none !important;
 }
 
-/* TOPBAR */
+
+/* =========================================
+   TOPBAR
+========================================= */
 
 .topbar {
     height: 82px;
     background: var(--white);
     border-bottom: 1px solid var(--border);
     padding: 0 6%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     position: sticky;
     top: 0;
     z-index: 10;
@@ -67,8 +79,10 @@ button {
     height: 43px;
     background: var(--green);
     color: white;
+
     display: grid;
     place-items: center;
+
     border-radius: 13px;
     font-family: Outfit, sans-serif;
     font-size: 25px;
@@ -115,6 +129,7 @@ nav {
     display: flex;
     align-items: center;
     gap: 9px;
+
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -129,7 +144,10 @@ nav {
     box-shadow: 0 0 0 4px #e5f3e7;
 }
 
-/* HERO */
+
+/* =========================================
+   CUSTOMER AND ADMIN PAGE LAYOUT
+========================================= */
 
 #customerPage,
 #adminPage {
@@ -138,14 +156,21 @@ nav {
     padding: 35px 6% 65px;
 }
 
+
+/* =========================================
+   HERO
+========================================= */
+
 .hero {
     min-height: 250px;
     background: #e4edda;
     border-radius: 23px;
     padding: 42px 55px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     overflow: hidden;
     position: relative;
 }
@@ -184,12 +209,17 @@ nav {
     height: 190px;
     background: #d4e5c7;
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     transform: rotate(-10deg);
 }
 
-/* SHOP LAYOUT */
+
+/* =========================================
+   SHOP LAYOUT
+========================================= */
 
 .shop-layout {
     display: grid;
@@ -224,7 +254,10 @@ nav {
     gap: 19px;
 }
 
-/* PRODUCT CARDS */
+
+/* =========================================
+   PRODUCT CARDS
+========================================= */
 
 .product-card {
     background: white;
@@ -242,8 +275,10 @@ nav {
 .product-image {
     height: 165px;
     background: #f0f2eb;
+
     display: grid;
     place-items: center;
+
     overflow: hidden;
 }
 
@@ -318,7 +353,10 @@ nav {
     color: #cf8240;
 }
 
-/* CART */
+
+/* =========================================
+   CART
+========================================= */
 
 .cart-panel {
     background: white;
@@ -346,10 +384,12 @@ nav {
 
 .empty-cart {
     min-height: 180px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     gap: 8px;
 }
@@ -420,6 +460,11 @@ nav {
     font-family: Outfit, sans-serif;
 }
 
+
+/* =========================================
+   BUTTONS
+========================================= */
+
 .primary-btn {
     width: 100%;
     border: none;
@@ -442,7 +487,10 @@ nav {
     padding: 10px 15px;
 }
 
-/* ADMIN */
+
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
 
 .admin-heading {
     display: flex;
@@ -453,6 +501,27 @@ nav {
 
 .admin-heading .primary-btn {
     width: auto;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--green);
+    border-radius: 10px;
+    padding: 13px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.logout-btn:hover {
+    background: #f1f5eb;
 }
 
 .stats-grid {
@@ -480,6 +549,11 @@ nav {
     margin-top: 10px;
     color: var(--green);
 }
+
+
+/* =========================================
+   ANALYTICS
+========================================= */
 
 .analytics-grid {
     display: grid;
@@ -539,6 +613,11 @@ nav {
     color: var(--green);
 }
 
+
+/* =========================================
+   INVENTORY
+========================================= */
+
 .inventory-section {
     margin-bottom: 20px;
 }
@@ -586,6 +665,11 @@ nav {
     font-weight: 700;
 }
 
+
+/* =========================================
+   TRANSACTIONS
+========================================= */
+
 .transaction-table {
     width: 100%;
     border-collapse: collapse;
@@ -611,14 +695,126 @@ nav {
     font-weight: 700;
 }
 
-/* MODALS */
+
+/* =========================================
+   ADMIN LOGIN
+========================================= */
+
+#adminLoginPage {
+    max-width: 1450px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.login-layout {
+    min-height: 570px;
+
+    display: grid;
+    place-items: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    padding: 42px;
+
+    box-shadow: var(--shadow);
+}
+
+.login-icon {
+    width: 55px;
+    height: 55px;
+
+    background: var(--green);
+    color: white;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 16px;
+
+    font-family: Outfit, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+
+    margin-bottom: 28px;
+}
+
+.login-card h1 {
+    font-family: Outfit, sans-serif;
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 25px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 16px 0 7px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #fafbf8;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: var(--green);
+}
+
+.login-card .primary-btn {
+    margin-top: 24px;
+}
+
+.login-message {
+    color: #c65b4a;
+    font-size: 12px;
+    margin-top: 12px;
+    min-height: 16px;
+}
+
+.login-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 18px;
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   MODALS
+========================================= */
 
 .modal {
     position: fixed;
     inset: 0;
+
     background: rgba(16, 29, 20, 0.55);
+
     display: grid;
     place-items: center;
+
     z-index: 20;
     padding: 15px;
     overflow-y: auto;
@@ -627,9 +823,11 @@ nav {
 .modal-content {
     width: 100%;
     max-width: 430px;
+
     background: white;
     border-radius: 20px;
     padding: 30px;
+
     position: relative;
     margin: auto;
 }
@@ -644,10 +842,13 @@ nav {
     position: absolute;
     right: 20px;
     top: 15px;
+
     border: none;
     background: #f1f3ed;
+
     width: 32px;
     height: 32px;
+
     border-radius: 50%;
     font-size: 21px;
 }
@@ -663,8 +864,10 @@ nav {
 .modal-content select {
     width: 100%;
     padding: 12px;
+
     border: 1px solid var(--border);
     border-radius: 9px;
+
     outline: none;
     background: #fafbf8;
 }
@@ -681,8 +884,10 @@ nav {
 .checkout-total {
     margin: 15px 0;
     padding: 15px;
+
     background: #f1f5eb;
     border-radius: 10px;
+
     display: flex;
     justify-content: space-between;
 }
@@ -693,9 +898,13 @@ nav {
     line-height: 1.6;
 }
 
-/* RESPONSIVE */
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 1050px) {
+
     .shop-layout {
         grid-template-columns: 1fr;
     }
@@ -709,11 +918,14 @@ nav {
     }
 }
 
+
 @media (max-width: 700px) {
+
     .topbar {
         height: auto;
         min-height: 75px;
         padding: 14px 5%;
+
         flex-wrap: wrap;
         gap: 14px;
     }
@@ -734,6 +946,10 @@ nav {
     #customerPage,
     #adminPage {
         padding: 22px 5% 40px;
+    }
+
+    #adminLoginPage {
+        padding: 25px 5%;
     }
 
     .hero {
@@ -774,8 +990,12 @@ nav {
         gap: 18px;
     }
 
-    .admin-heading .primary-btn {
+    .admin-actions {
         width: 100%;
+    }
+
+    .admin-actions button {
+        flex: 1;
     }
 
     .admin-card {
@@ -787,9 +1007,15 @@ nav {
     .transaction-table {
         min-width: 500px;
     }
+
+    .login-card {
+        padding: 28px 23px;
+    }
 }
 
+
 @media (max-width: 380px) {
+
     .product-grid {
         grid-template-columns: 1fr;
     }
@@ -797,4 +1023,5 @@ nav {
     .hero-art {
         display: none;
     }
+
 }

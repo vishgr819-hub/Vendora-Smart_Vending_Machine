@@ -344,35 +344,163 @@ async function completePurchase() {
     }
 }
 
+
+
+ // ------------------------------
+ // SIMULATED ADMIN LOGIN
+ // ------------------------------
+
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "vendora123";
+
+let isAdminLoggedIn = false;
+
+// Attach login handler to the existing HTML form
+document.getElementById("adminLoginForm")
+    .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const username =
+            document.getElementById("adminUsername").value.trim();
+
+        const password =
+            document.getElementById("adminPassword").value;
+
+        const message = document.getElementById("loginMessage");
+
+        if (
+            username === ADMIN_USERNAME &&
+            password === ADMIN_PASSWORD
+        ) {
+            isAdminLoggedIn = true;
+
+            // Hide login page
+            document.getElementById("adminLoginPage")
+                .classList.add("hidden");
+
+            // Show admin dashboard
+            document.getElementById("adminPage")
+                .classList.remove("hidden");
+
+            // Update navigation
+            document.getElementById("customerTab")
+                .classList.remove("active");
+
+            document.getElementById("adminTab")
+                .classList.add("active");
+
+            message.textContent = "";
+
+            // Load dashboard data
+            loadAdminData();
+
+        } else {
+            message.textContent =
+                "Incorrect username or password.";
+
+            document.getElementById("adminPassword").value = "";
+        }
+    });
+
+
 // ------------------------------
+// ADMIN LOGOUT
+// ------------------------------
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+
+    document.getElementById("adminPage")
+        .classList.add("hidden");
+
+    document.getElementById("adminLoginPage")
+        .classList.add("hidden");
+
+    document.getElementById("customerPage")
+        .classList.remove("hidden");
+
+    document.getElementById("customerTab")
+        .classList.add("active");
+
+    document.getElementById("adminTab")
+        .classList.remove("active");
+
+    document.getElementById("adminLoginForm").reset();
+
+    document.getElementById("loginMessage").textContent = "";
+
+    loadProducts();
+}
+
+// ------------------------------
+// ADMIN LOGOUT
+// ------------------------------
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+
+    document.getElementById("adminPage").classList.add("hidden");
+    document.getElementById("adminLoginModal").classList.add("hidden");
+
+    document.getElementById("customerPage").classList.remove("hidden");
+
+    document.getElementById("customerTab").classList.add("active");
+    document.getElementById("adminTab").classList.remove("active");
+
+    document.getElementById("adminLoginForm").reset();
+
+    loadProducts();
+}
+
 // PAGE NAVIGATION
-// ------------------------------
+
 
 function showPage(page) {
     const customerPage = document.getElementById("customerPage");
     const adminPage = document.getElementById("adminPage");
+    const adminLoginPage = document.getElementById("adminLoginPage");
 
     const customerTab = document.getElementById("customerTab");
     const adminTab = document.getElementById("adminTab");
 
     if (page === "customer") {
+
         customerPage.classList.remove("hidden");
         adminPage.classList.add("hidden");
+        adminLoginPage.classList.add("hidden");
 
         customerTab.classList.add("active");
         adminTab.classList.remove("active");
 
         loadProducts();
-    } else {
+
+    } else if (page === "admin") {
+
         customerPage.classList.add("hidden");
-        adminPage.classList.remove("hidden");
 
         customerTab.classList.remove("active");
         adminTab.classList.add("active");
 
-        loadAdminData();
+        if (isAdminLoggedIn) {
+
+            adminLoginPage.classList.add("hidden");
+            adminPage.classList.remove("hidden");
+
+            loadAdminData();
+
+        } else {
+
+            adminPage.classList.add("hidden");
+adminLoginPage.classList.remove("hidden");
+
+// Clear previous login credentials
+document.getElementById("adminLoginForm").reset();
+document.getElementById("loginMessage").textContent = "";
+
+        }
     }
 }
+
 
 // ------------------------------
 // ADMIN DASHBOARD
@@ -730,7 +858,10 @@ function renderTransactions(transactions) {
 
 async function initialiseApp() {
     renderCart();
+
     await loadProducts();
 }
+
+initialiseApp();
 
 initialiseApp();
