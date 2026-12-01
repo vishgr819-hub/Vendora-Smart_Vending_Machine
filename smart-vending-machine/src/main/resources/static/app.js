@@ -403,34 +403,6 @@ document.getElementById("adminLoginForm")
     });
 
 
-// ------------------------------
-// ADMIN LOGOUT
-// ------------------------------
-
-function logoutAdmin() {
-    isAdminLoggedIn = false;
-
-    document.getElementById("adminPage")
-        .classList.add("hidden");
-
-    document.getElementById("adminLoginPage")
-        .classList.add("hidden");
-
-    document.getElementById("customerPage")
-        .classList.remove("hidden");
-
-    document.getElementById("customerTab")
-        .classList.add("active");
-
-    document.getElementById("adminTab")
-        .classList.remove("active");
-
-    document.getElementById("adminLoginForm").reset();
-
-    document.getElementById("loginMessage").textContent = "";
-
-    loadProducts();
-}
 
 // ------------------------------
 // ADMIN LOGOUT
@@ -439,18 +411,28 @@ function logoutAdmin() {
 function logoutAdmin() {
     isAdminLoggedIn = false;
 
+    // Hide admin screens
     document.getElementById("adminPage").classList.add("hidden");
-    document.getElementById("adminLoginModal").classList.add("hidden");
+    document.getElementById("adminLoginPage").classList.add("hidden");
 
+    // Return to customer page
     document.getElementById("customerPage").classList.remove("hidden");
 
+    // Update navigation tabs
     document.getElementById("customerTab").classList.add("active");
     document.getElementById("adminTab").classList.remove("active");
 
+    // Clear previous login details
     document.getElementById("adminLoginForm").reset();
+    document.getElementById("loginMessage").textContent = "";
 
+    // Refresh customer products
     loadProducts();
+
+    // Logout confirmation
+    alert("Thank you for accessing the VENDORA Admin Panel!\nYou have been logged out successfully.");
 }
+
 
 // PAGE NAVIGATION
 
